@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أمل حمدان – معلمة لغة عربية</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#C9A84C; --gold-light:#F0D080; --gold-dim:#8B6F2A;
+  --dark:#08090D; --dark2:#0F1219; --dark3:#161C26; --dark4:#1C2333;
+  --text:#EEEEF0; --text-muted:#8A96A8; --text-dim:#5A6478;
+  --red:#6366F1; --yellow:#FFD700; --green:#2ECC8A; --orange:#FF8C00; --pink2:#FF69B4;
+  --blue:#4A9EFF; --purple:#9F6EFF; --amber:#F7B731;
+  --line:rgba(201,168,76,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'Tajawal',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.en{direction:ltr;text-align:left}
+body.ar{direction:rtl;text-align:right}
+
+/* ─── STAR PARTICLES ─── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;animation:twinkle var(--d,3s) var(--delay,0s) infinite alternate ease-in-out}
+@keyframes twinkle{0%{opacity:.1;transform:scale(.8)}100%{opacity:.8;transform:scale(1.3)}}
+
+/* ─── AMBIENT GLOW ─── */
+.ambient{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(120px);opacity:.07}
+.amb-gold{width:600px;height:600px;background:var(--gold);top:-200px;right:-200px;animation:drift 12s ease-in-out infinite alternate}
+.amb-red{width:500px;height:500px;background:#7C3AED;bottom:-150px;left:-150px;animation:drift 16s 4s ease-in-out infinite alternate}
+.amb-pink{width:400px;height:400px;background:#FF69B4;top:40%;left:30%;animation:drift 20s 2s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.15)}}
+
+/* ─── TOP BAR ─── */
+.lang-bar{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  padding:9px 20px;
+  background:rgba(8,9,13,0.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(99,102,241,0.2);
+}
+.lang-btn{
+  display:flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#6366F1,#8B5CF6,#A78BFA);
+  background-size:200% 200%;
+  animation:shimmer 4s ease-in-out infinite;
+  color:#fff;border:none;padding:8px 22px;border-radius:50px;
+  font-family:'Tajawal',sans-serif;font-size:13.5px;font-weight:800;
+  cursor:pointer;transition:all .3s;
+  box-shadow:0 0 24px rgba(99,102,241,.55),0 4px 16px rgba(0,0,0,.5);
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.lang-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(99,102,241,.75),0 8px 24px rgba(0,0,0,.5)}
+.lang-btn svg{width:15px;height:15px;flex-shrink:0}
+.print-btn{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,.1);
+  color:var(--text-muted);padding:8px 16px;border-radius:50px;
+  font-family:'Tajawal',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .25s;
+}
+.print-btn:hover{background:rgba(255,255,255,.08);color:var(--text);border-color:rgba(255,255,255,.25)}
+.print-btn svg{width:13px;height:13px;flex-shrink:0}
+
+/* ─── WRAPPER ─── */
+.cv-wrapper{max-width:1000px;margin:72px auto 60px;padding:0 16px;position:relative;z-index:1}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#080A14 0%,#0D0F1E 60%,#0A0C18 100%);
+  border:1px solid rgba(99,102,241,.25);border-radius:24px;
+  padding:44px 50px 40px;margin-bottom:14px;
+  box-shadow:0 32px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05);
+  animation:heroIn .8s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
+.hero::before{content:'';position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(99,102,241,.018) 80px,rgba(99,102,241,.018) 81px);
+  pointer-events:none}
+.hero-glow{position:absolute;top:-80px;right:-80px;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(99,102,241,.14),transparent 65%);border-radius:50%;pointer-events:none}
+.hero-glow2{position:absolute;bottom:-80px;left:-60px;width:260px;height:260px;
+  background:radial-gradient(circle,rgba(6,182,212,.08),transparent 65%);border-radius:50%;pointer-events:none}
+
+.hero-inner{display:flex;align-items:center;gap:34px;position:relative;z-index:1}
+body.en .hero-inner{flex-direction:row}
+body.ar .hero-inner{flex-direction:row-reverse}
+
+/* avatar */
+.avatar-wrap{flex-shrink:0;position:relative}
+.avatar-ring{
+  width:128px;height:128px;border-radius:50%;padding:3px;
+  background:conic-gradient(#6366F1,#8B5CF6,#06B6D4,#10B981,#F59E0B,#6366F1);
+  box-shadow:0 0 0 1px rgba(99,102,241,.3),0 0 45px rgba(139,92,246,.5),0 12px 40px rgba(0,0,0,.7);
+  animation:spinRing 10s linear infinite;
+}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+.avatar-inner{
+  width:100%;height:100%;border-radius:50%;
+  overflow:hidden;
+  background:linear-gradient(135deg,#2A1A1A,#1A1010);
+  display:flex;align-items:center;justify-content:center;
+  animation:spinRingCounter 10s linear infinite;
+  position:relative;
+}
+@keyframes spinRingCounter{to{transform:rotate(-360deg)}}
+.avatar-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.avatar-initials{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;
+  background:linear-gradient(135deg,#FF8C00,#FFD700);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text}
+.avatar-badge{
+  position:absolute;bottom:5px;right:5px;
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green),#1aad6a);
+  border:2px solid var(--dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;
+  box-shadow:0 2px 10px rgba(46,204,138,.6);
+  animation:spinRingCounter 10s linear infinite;
+  z-index:5;
+}
+
+.hero-text{flex:1;min-width:0}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;
+  background:linear-gradient(135deg,#fff 0%,#FFD700 40%,#FF8C00 70%,#fff 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.15;margin-bottom:8px;
+  animation:nameShimmer 5s ease-in-out infinite;
+}
+@keyframes nameShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-title{
+  font-size:clamp(.9rem,2.2vw,1.05rem);font-weight:700;
+  color:#FF8C00;letter-spacing:1px;margin-bottom:6px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-title-dot{width:7px;height:7px;border-radius:50%;
+  background:linear-gradient(135deg,#6366F1,#8B5CF6);flex-shrink:0;
+  box-shadow:0 0 10px #8B5CF6;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+.hero-bio{font-size:clamp(.8rem,1.8vw,.92rem);color:var(--text-muted);line-height:1.85;max-width:520px;margin-top:10px}
+
+.contact-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.contact-chip{
+  display:flex;align-items:center;gap:7px;
+  background:rgba(255,140,0,.06);border:1px solid rgba(255,140,0,.2);
+  padding:7px 14px;border-radius:50px;
+  font-size:clamp(.7rem,1.8vw,.8rem);color:var(--text-muted);
+  text-decoration:none;transition:all .25s;white-space:nowrap;
+}
+.contact-chip:hover{background:rgba(255,140,0,.14);color:#FFD700;border-color:rgba(255,140,0,.5);
+  transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.contact-chip svg{width:12px;height:12px;opacity:.65;flex-shrink:0}
+.phone-ltr{direction:ltr;unicode-bidi:plaintext}
+
+/* ─── 3D TABS ─── */
+.tabs-container{animation:heroIn 1s .3s cubic-bezier(.22,1,.36,1) both}
+
+.tabs-nav{
+  display:flex;flex-wrap:wrap;gap:6px;
+  padding:0 2px;position:relative;z-index:10;
+}
+
+.tab-btn{
+  position:relative;display:flex;align-items:center;gap:8px;
+  padding:14px 22px;border:none;border-radius:14px 14px 0 0;
+  font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:800;
+  cursor:pointer;outline:none;touch-action:manipulation;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  transform-style:preserve-3d;will-change:transform;
+  letter-spacing:.3px;
+}
+
+.tab-btn:not(.active){
+  color:var(--text-muted);
+  border:1px solid rgba(255,255,255,.12);border-bottom:none;
+  transform:translateY(6px) perspective(400px) rotateX(8deg);
+  letter-spacing:.5px;
+  position:relative;
+}
+.tab-btn:not(.active)::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:14px 14px 0 0;opacity:.85;
+}
+.tab-btn:not(.active):hover{
+  color:var(--text);
+  transform:translateY(2px) perspective(400px) rotateX(2deg);
+}
+
+.tab-btn[data-tab="experience"]:not(.active){
+  background:linear-gradient(180deg,rgba(49,46,129,.35) 0%,rgba(30,27,75,.55) 60%,rgba(12,10,30,.85) 100%);
+  border-color:rgba(99,102,241,.4);
+  box-shadow:0 8px 24px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(165,180,252,.12),inset 0 -3px 0 rgba(0,0,0,.5),
+    0 0 18px rgba(99,102,241,.1);
+}
+.tab-btn[data-tab="experience"]:not(.active)::before{background:linear-gradient(90deg,#4F46E5,#818CF8)}
+.tab-btn[data-tab="experience"]:not(.active):hover{
+  background:linear-gradient(180deg,rgba(99,102,241,.45) 0%,rgba(49,46,129,.6) 50%,rgba(12,10,30,.85) 100%);
+  border-color:rgba(99,102,241,.65);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(165,180,252,.2),0 0 28px rgba(99,102,241,.22);
+  color:#C7D2FE;
+}
+
+.tab-btn[data-tab="skills"]:not(.active){
+  background:linear-gradient(180deg,rgba(120,80,0,.32) 0%,rgba(80,52,0,.5) 60%,rgba(20,14,0,.85) 100%);
+  border-color:rgba(245,158,11,.38);
+  box-shadow:0 8px 24px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(252,211,77,.1),inset 0 -3px 0 rgba(0,0,0,.5),
+    0 0 18px rgba(245,158,11,.08);
+}
+.tab-btn[data-tab="skills"]:not(.active)::before{background:linear-gradient(90deg,#D97706,#FCD34D)}
+.tab-btn[data-tab="skills"]:not(.active):hover{
+  background:linear-gradient(180deg,rgba(245,158,11,.4) 0%,rgba(120,80,0,.55) 50%,rgba(20,14,0,.85) 100%);
+  border-color:rgba(245,158,11,.6);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(252,211,77,.18),0 0 28px rgba(245,158,11,.2);
+  color:#FDE68A;
+}
+
+.tab-btn[data-tab="courses"]:not(.active){
+  background:linear-gradient(180deg,rgba(6,78,59,.32) 0%,rgba(4,50,38,.5) 60%,rgba(0,14,10,.85) 100%);
+  border-color:rgba(16,185,129,.38);
+  box-shadow:0 8px 24px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(110,231,183,.1),inset 0 -3px 0 rgba(0,0,0,.5),
+    0 0 18px rgba(16,185,129,.08);
+}
+.tab-btn[data-tab="courses"]:not(.active)::before{background:linear-gradient(90deg,#059669,#6EE7B7)}
+.tab-btn[data-tab="courses"]:not(.active):hover{
+  background:linear-gradient(180deg,rgba(16,185,129,.38) 0%,rgba(6,78,59,.55) 50%,rgba(0,14,10,.85) 100%);
+  border-color:rgba(16,185,129,.6);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(110,231,183,.18),0 0 28px rgba(16,185,129,.2);
+  color:#A7F3D0;
+}
+
+.tab-btn[data-tab="education"]:not(.active){
+  background:linear-gradient(180deg,rgba(124,45,18,.3) 0%,rgba(80,28,10,.48) 60%,rgba(20,8,2,.85) 100%);
+  border-color:rgba(249,115,22,.35);
+  box-shadow:0 8px 24px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(253,186,116,.1),inset 0 -3px 0 rgba(0,0,0,.5),
+    0 0 18px rgba(249,115,22,.08);
+}
+.tab-btn[data-tab="education"]:not(.active)::before{background:linear-gradient(90deg,#EA580C,#FED7AA)}
+.tab-btn[data-tab="education"]:not(.active):hover{
+  background:linear-gradient(180deg,rgba(249,115,22,.38) 0%,rgba(124,45,18,.52) 50%,rgba(20,8,2,.85) 100%);
+  border-color:rgba(249,115,22,.58);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(253,186,116,.18),0 0 28px rgba(249,115,22,.2);
+  color:#FDBA74;
+}
+
+.tab-btn[data-tab="extra"]:not(.active){
+  background:linear-gradient(180deg,rgba(136,19,55,.3) 0%,rgba(88,12,36,.48) 60%,rgba(22,3,10,.85) 100%);
+  border-color:rgba(244,63,94,.35);
+  box-shadow:0 8px 24px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(253,164,175,.1),inset 0 -3px 0 rgba(0,0,0,.5),
+    0 0 18px rgba(244,63,94,.08);
+}
+.tab-btn[data-tab="extra"]:not(.active)::before{background:linear-gradient(90deg,#E11D48,#FDA4AF)}
+.tab-btn[data-tab="extra"]:not(.active):hover{
+  background:linear-gradient(180deg,rgba(244,63,94,.38) 0%,rgba(136,19,55,.52) 50%,rgba(22,3,10,.85) 100%);
+  border-color:rgba(244,63,94,.58);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(253,164,175,.18),0 0 28px rgba(244,63,94,.2);
+  color:#FCA5A5;
+}
+
+.tab-btn.active{transform:translateY(0) perspective(300px) rotateX(0);z-index:20;border-bottom:none!important}
+
+.tab-btn[data-tab="experience"].active{
+  background:linear-gradient(180deg,#0A0A2A,#08081E);
+  color:#818CF8;
+  border:1px solid rgba(99,102,241,.5);border-bottom:none;
+  box-shadow:0 -5px 0 #6366F1 inset,0 -14px 32px rgba(99,102,241,.25) inset,
+    0 -6px 50px rgba(99,102,241,.35);
+  text-shadow:0 0 20px rgba(99,102,241,.6);
+}
+.tab-btn[data-tab="skills"].active{
+  background:linear-gradient(180deg,#2A2200,#1E1800);
+  color:#FFE566;
+  border:1px solid rgba(255,215,0,.5);border-bottom:none;
+  box-shadow:0 -5px 0 #FFD700 inset,0 -14px 32px rgba(255,215,0,.25) inset,
+    0 -6px 50px rgba(255,215,0,.35);
+  text-shadow:0 0 20px rgba(255,215,0,.6);
+}
+.tab-btn[data-tab="courses"].active{
+  background:linear-gradient(180deg,#0A2214,#081A0F);
+  color:#6EE7B7;
+  border:1px solid rgba(46,204,138,.5);border-bottom:none;
+  box-shadow:0 -5px 0 #2ECC8A inset,0 -14px 32px rgba(46,204,138,.25) inset,
+    0 -6px 50px rgba(46,204,138,.35);
+  text-shadow:0 0 20px rgba(46,204,138,.6);
+}
+.tab-btn[data-tab="education"].active{
+  background:linear-gradient(180deg,#2A1400,#1E0E00);
+  color:#FFB347;
+  border:1px solid rgba(255,140,0,.5);border-bottom:none;
+  box-shadow:0 -5px 0 #FF8C00 inset,0 -14px 32px rgba(255,140,0,.25) inset,
+    0 -6px 50px rgba(255,140,0,.35);
+  text-shadow:0 0 20px rgba(255,140,0,.6);
+}
+.tab-btn[data-tab="extra"].active{
+  background:linear-gradient(180deg,#2A0A18,#1E0812);
+  color:#FFB3D1;
+  border:1px solid rgba(255,105,180,.5);border-bottom:none;
+  box-shadow:0 -5px 0 #FF69B4 inset,0 -14px 32px rgba(255,105,180,.25) inset,
+    0 -6px 50px rgba(255,105,180,.35);
+  text-shadow:0 0 20px rgba(255,105,180,.6);
+}
+
+.tab-icon{font-size:1.1rem;line-height:1}
+
+.tabs-body{
+  background:linear-gradient(145deg,#080A14,#06080F);
+  border-radius:0 20px 20px 20px;
+  border:1px solid rgba(99,102,241,.15);
+  position:relative;z-index:5;
+  box-shadow:0 40px 100px rgba(0,0,0,.7),0 16px 40px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,255,255,.03);
+  transition:border-top-color .35s;
+}
+.tabs-body[data-active="experience"]{border-top-color:rgba(99,102,241,.5)}
+.tabs-body[data-active="skills"]    {border-top-color:rgba(255,215,0,.5)}
+.tabs-body[data-active="courses"]   {border-top-color:rgba(46,204,138,.5)}
+.tabs-body[data-active="education"] {border-top-color:rgba(255,140,0,.5)}
+.tabs-body[data-active="extra"]     {border-top-color:rgba(255,105,180,.5)}
+
+.tab-panel{display:none;padding:36px 42px;animation:panelIn .4s cubic-bezier(.22,1,.36,1)}
+.tab-panel.active{display:block}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.sec-title{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Playfair Display',serif;
+  font-size:.88rem;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  margin-bottom:26px;
+}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,currentColor,transparent);opacity:.2}
+body.ar .sec-title::after{background:linear-gradient(270deg,currentColor,transparent)}
+.sec-title.c-red   {color:#818CF8}
+.sec-title.c-yellow{color:#FFE566}
+.sec-title.c-green {color:#6EE7B7}
+.sec-title.c-orange{color:#FFB347}
+.sec-title.c-pink  {color:#FFB3D1}
+
+.exp-item{margin-bottom:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.05)}
+.exp-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.exp-school-name{font-size:1rem;font-weight:800;color:var(--text);flex:1;display:flex;align-items:center;gap:10px}
+.exp-school-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.exp-date{
+  background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(99,102,241,.06));
+  border:1px solid rgba(99,102,241,.3);color:#818CF8;
+  font-size:.7rem;font-weight:800;padding:4px 12px;border-radius:50px;
+  white-space:nowrap;flex-shrink:0;letter-spacing:.5px;
+}
+.exp-loc{font-size:.77rem;color:var(--text-dim);margin-bottom:12px;display:flex;align-items:center;gap:5px}
+.exp-loc svg{opacity:.5;flex-shrink:0}
+.exp-bullets{list-style:none}
+.exp-bullets li{font-size:.84rem;color:var(--text-muted);line-height:1.8;padding:3px 0;padding-inline-start:18px;position:relative}
+.exp-bullets li::before{content:'▸';position:absolute;inset-inline-start:0;color:#818CF8;font-size:.7rem;top:5px;opacity:.7}
+
+.skill-section{margin-bottom:30px}
+.skill-section:last-child{margin-bottom:0}
+.skill-cat-head{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
+.skill-cat-pip{width:28px;height:5px;border-radius:5px;flex-shrink:0}
+.badges-wrap{display:flex;flex-wrap:wrap;gap:9px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:10px;
+  font-size:.82rem;font-weight:700;
+  transition:all .25s;cursor:default;
+  border:1px solid transparent;
+  box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+  position:relative;overflow:hidden;
+}
+.badge::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.06),transparent);pointer-events:none}
+.badge:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.br{background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(99,102,241,.08));border-color:rgba(99,102,241,.32);color:#A5B4FC}
+.by{background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(255,215,0,.07));border-color:rgba(255,215,0,.32);color:#FFE566}
+.bg{background:linear-gradient(135deg,rgba(46,204,138,.18),rgba(46,204,138,.07));border-color:rgba(46,204,138,.3);color:#6EE7B7}
+.bo{background:linear-gradient(135deg,rgba(255,140,0,.2),rgba(255,140,0,.07));border-color:rgba(255,140,0,.32);color:#FFB347}
+.bpk{background:linear-gradient(135deg,rgba(255,105,180,.18),rgba(255,105,180,.07));border-color:rgba(255,105,180,.3);color:#FFB3D1}
+
+.courses-list{display:flex;flex-direction:column;gap:9px}
+.c-item{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(46,204,138,.03);border:1px solid rgba(46,204,138,.1);
+  border-radius:14px;padding:14px 18px;
+  transition:all .25s;position:relative;overflow:hidden;cursor:default;
+}
+.c-item::after{content:'';position:absolute;inset-inline-start:0;top:0;
+  width:3px;height:100%;background:linear-gradient(180deg,#2ECC8A,#1aad6a);
+  transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.c-item:hover{background:rgba(46,204,138,.07);border-color:rgba(46,204,138,.22);transform:translateX(-3px)}
+.c-item:hover::after{transform:scaleY(1)}
+body.en .c-item:hover{transform:translateX(3px)}
+body.en .c-item::after{inset-inline-start:auto;inset-inline-end:0}
+.c-num{
+  flex-shrink:0;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#1aad6a,#2ECC8A);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:900;color:#04201A;
+  box-shadow:0 3px 12px rgba(46,204,138,.45);margin-top:1px;
+}
+.c-body{flex:1;min-width:0}
+.c-name{font-size:.9rem;font-weight:800;color:var(--text);line-height:1.45;margin-bottom:3px}
+.c-org{font-size:.73rem;color:var(--text-dim);display:flex;align-items:center;gap:4px}
+.c-org::before{content:'🏛';font-size:.68rem}
+
+.edu-card{
+  background:linear-gradient(145deg,rgba(255,140,0,.07),rgba(255,140,0,.02));
+  border:1px solid rgba(255,140,0,.2);
+  border-radius:16px;padding:26px 28px;margin-bottom:18px;
+  position:relative;overflow:hidden;transition:all .3s;
+}
+.edu-card:hover{transform:translateY(-3px);border-color:rgba(255,140,0,.38);box-shadow:0 12px 36px rgba(255,140,0,.12)}
+.edu-card::before{content:'';position:absolute;top:0;right:0;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(255,140,0,.08),transparent 65%);pointer-events:none}
+.edu-deg{font-size:1.15rem;font-weight:900;color:var(--text);margin-bottom:7px}
+.edu-uni{font-size:.86rem;color:var(--text-muted);margin-bottom:13px}
+.edu-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(74,158,255,.1);border:1px solid rgba(74,158,255,.25);
+  color:var(--blue);font-size:.72rem;font-weight:800;padding:4px 12px;border-radius:20px;
+}
+
+.lang-block{margin-bottom:28px}
+.lang-row{margin-bottom:18px}
+.lang-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lang-name{font-size:.95rem;font-weight:800;color:var(--text)}
+.lang-lvl{font-size:.74rem;font-weight:800;padding:4px 12px;border-radius:20px}
+.lvl-native{background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.3);color:#818CF8}
+.lvl-good  {background:rgba(46,204,138,.12);border:1px solid rgba(46,204,138,.3);color:#6EE7B7}
+.lang-track{height:10px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden;position:relative}
+.lang-fill{height:100%;border-radius:10px;position:relative;overflow:hidden}
+.lang-fill::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  animation:sweep 2.5s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.lf-red{background:linear-gradient(90deg,#3730A3,#6366F1,#818CF8)}
+.lf-green{background:linear-gradient(90deg,#065f46,#2ECC8A,#6EE7B7)}
+
+.interests-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.interest-card{
+  background:rgba(255,105,180,.05);border:1px solid rgba(255,105,180,.15);
+  border-radius:12px;padding:14px 12px;text-align:center;transition:all .3s;
+}
+.interest-card:hover{background:rgba(255,105,180,.1);border-color:rgba(255,105,180,.32);
+  transform:translateY(-3px);box-shadow:0 8px 24px rgba(255,105,180,.12)}
+.interest-icon{font-size:1.7rem;margin-bottom:6px;display:block}
+.interest-name{font-size:.78rem;font-weight:700;color:var(--text-muted)}
+
+.cv-footer{text-align:center;padding:28px 0 16px;font-size:.7rem;color:var(--text-dim);letter-spacing:3px;text-transform:uppercase}
+.cv-footer span{color:#8B5CF6}
+
+.ar-text{display:inline}.en-text{display:none}
+body.en .ar-text{display:none}body.en .en-text{display:inline}
+
+@media(max-width:820px){
+  .cv-wrapper{margin-top:66px;padding:0 12px}
+  .hero{padding:28px 24px 28px}
+  .tab-panel{padding:24px 20px}
+  .interests-grid{grid-template-columns:repeat(2,1fr)}
+  .tabs-nav{gap:5px;flex-wrap:wrap}
+  .tab-btn{padding:11px 14px;font-size:.82rem}
+  .tab-icon{font-size:1.1rem}
+  .tab-label{font-size:.78rem;display:inline!important}
+}
+@media(max-width:768px) and (min-width:541px){
+  .tabs-nav{gap:5px;flex-wrap:wrap}
+  .tab-btn{padding:11px 15px;flex-direction:column;gap:5px;min-width:80px;font-size:.8rem;border-radius:12px 12px 0 0;}
+  .tab-icon{font-size:1.4rem}
+  .tab-label{font-size:.72rem;display:block!important;text-align:center;line-height:1.3}
+}
+@media(max-width:540px){
+  .hero-inner{flex-direction:column!important;text-align:center;gap:18px}
+  .hero-bio{max-width:100%}
+  .contact-row{justify-content:center}
+  .tabs-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;}
+  .tab-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px;padding:10px 4px 9px!important;min-width:0;width:100%;border-radius:10px 10px 0 0;font-size:.68rem!important;}
+  .tab-icon{font-size:1.35rem!important;line-height:1}
+  .tab-label{display:block!important;font-size:.6rem!important;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.2;}
+  .tab-panel{padding:18px 14px}
+  .interests-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:380px){
+  .tab-btn{padding:8px 2px 7px!important}
+  .tab-icon{font-size:1.2rem!important}
+  .tab-label{font-size:.55rem!important}
+}
+@media print{
+  #particles,.ambient,.lang-bar{display:none!important}
+  body{background:#fff!important;color:#111!important}
+  .cv-wrapper{margin-top:10px!important}
+  .hero,.tabs-body,.edu-card,.c-item{background:#f7f7f7!important;border-color:#ddd!important;box-shadow:none!important}
+  .hero-name{-webkit-text-fill-color:#111!important}
+  .tab-panel{display:block!important}
+  .tabs-nav{display:none!important}
+  .tabs-body{border-radius:8px!important}
+}
+</style>
+</head>
+<body class="ar">
+
+<div id="particles"></div>
+<div class="ambient amb-gold"></div>
+<div class="ambient amb-red"></div>
+<div class="ambient amb-pink"></div>
+
+<!-- TOP BAR -->
+<div class="lang-bar">
+  <button class="lang-btn" onclick="toggleLang()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 1 0 20 14.5 14.5 0 0 1 0-20"/><path d="M2 12h20"/></svg>
+    <span class="ar-text">Switch to English</span><span class="en-text">التبديل إلى العربية</span>
+  </button>
+  <button class="print-btn" onclick="window.print()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    <span class="ar-text">طباعة / PDF</span><span class="en-text">Print / PDF</span>
+  </button>
+</div>
+
+<div class="cv-wrapper">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div><div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner" id="avatarInner">
+          <span class="avatar-initials">أح</span>
+          <div class="avatar-badge" style="animation:spinRingCounter 10s linear infinite">✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-name"><span class="ar-text">أمل حمدان</span><span class="en-text">Amal Hamdan</span></div>
+      <div class="hero-title">
+        <span class="hero-title-dot"></span>
+        <span class="ar-text">معلمة لغة عربية | دبي، الإمارات</span>
+        <span class="en-text">Arabic Language Teacher | Dubai, UAE</span>
+      </div>
+      <div class="hero-bio">
+        <span class="ar-text">معلمة لغة عربية بخبرة تتجاوز 6 سنوات في تدريس الطلاب من مختلف الأعمار والمستويات، بمن فيهم غير الناطقين بالعربية. متخصصة في تطوير المناهج، وتحسين الأداء الطلابي، والإشراف التربوي. قادرة على قيادة الأقسام، وتصميم منصات تعليمية تفاعلية، ودعم الطلاب ذوي صعوبات التعلم.</span>
+        <span class="en-text">Arabic Language Teacher with over 6 years of experience teaching students of all ages and levels, including non-native speakers. Skilled in curriculum development, student performance improvement, and educational supervision. Proven ability to lead departments, design interactive learning platforms, and support students with learning challenges.</span>
+      </div>
+      <div class="contact-row">
+        <a class="contact-chip" href="tel:+971582535988">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.13 1 .38 1.97.72 2.91a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.94.34 1.91.59 2.91.72A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="phone-ltr">+971 58 253 5988</span>
+        </a>
+        <a class="contact-chip" href="mailto:aml.y.h990@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          aml.y.h990@gmail.com
+        </a>
+        <span class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="ar-text">دبي، الإمارات</span><span class="en-text">Dubai, UAE</span>
+        </span>
+        <span class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="ar-text">01/10/1990</span><span class="en-text">Born 01/10/1990</span>
+        </span>
+        <span class="contact-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="ar-text">🇸🇾 سورية</span><span class="en-text">🇸🇾 Syrian</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-container">
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="experience" onclick="switchTab('experience')">
+      <span class="tab-icon">💼</span>
+      <span class="tab-label"><span class="ar-text">الخبرة</span><span class="en-text">Experience</span></span>
+    </button>
+    <button class="tab-btn" data-tab="skills" onclick="switchTab('skills')">
+      <span class="tab-icon">⚡</span>
+      <span class="tab-label"><span class="ar-text">المهارات</span><span class="en-text">Skills</span></span>
+    </button>
+    <button class="tab-btn" data-tab="courses" onclick="switchTab('courses')">
+      <span class="tab-icon">🎓</span>
+      <span class="tab-label"><span class="ar-text">الإنجازات</span><span class="en-text">Achievements</span></span>
+    </button>
+    <button class="tab-btn" data-tab="education" onclick="switchTab('education')">
+      <span class="tab-icon">🏛️</span>
+      <span class="tab-label"><span class="ar-text">المؤهلات</span><span class="en-text">Education</span></span>
+    </button>
+    <button class="tab-btn" data-tab="extra" onclick="switchTab('extra')">
+      <span class="tab-icon">🌍</span>
+      <span class="tab-label"><span class="ar-text">اللغات</span><span class="en-text">Languages</span></span>
+    </button>
+  </div>
+
+  <div class="tabs-body" id="tabsBody" data-active="experience">
+
+    <!-- ══ EXPERIENCE ══ -->
+    <div class="tab-panel active" id="panel-experience">
+      <div class="sec-title c-red">
+        <span>💼</span>
+        <span class="ar-text">الخبرة المهنية</span><span class="en-text">Professional Experience</span>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <div class="exp-school-name">
+            <span class="exp-school-dot" style="background:linear-gradient(135deg,#6366F1,#818CF8);box-shadow:0 0 12px rgba(99,102,241,.6)"></span>
+            <span class="ar-text">مجتمع صفا – دبي</span>
+            <span class="en-text">Safa Community – Dubai</span>
+          </div>
+          <span class="exp-date"><span class="ar-text">2026 – الآن</span><span class="en-text">2026 – Present</span></span>
+        </div>
+        <div class="exp-loc">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="ar-text">دبي، الإمارات العربية المتحدة</span><span class="en-text">Dubai, UAE</span>
+        </div>
+        <ul class="exp-bullets">
+          <li><span class="ar-text">تدريس اللغة العربية للمراحل الثانوية وفق معايير تربوية متقدمة</span><span class="en-text">Teaching Arabic language at secondary level following advanced educational standards</span></li>
+          <li><span class="ar-text">تطوير بيئة تعليمية تفاعلية تُعزز مهارات التواصل والتعبير الإبداعي</span><span class="en-text">Developing interactive learning environments that enhance communication and creative expression</span></li>
+          <li><span class="ar-text">دعم الطلاب في إتقان قواعد النحو والقراءة والكتابة بأساليب مبتكرة</span><span class="en-text">Supporting students in mastering grammar, reading, and writing skills through innovative methods</span></li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <div class="exp-school-name">
+            <span class="exp-school-dot" style="background:linear-gradient(135deg,#FF8C00,#FFD700);box-shadow:0 0 12px rgba(255,140,0,.6)"></span>
+            <span class="ar-text">مدرسة إيليت – الإمارات</span>
+            <span class="en-text">Elite School – UAE</span>
+          </div>
+          <span class="exp-date">2024 – 2026</span>
+        </div>
+        <div class="exp-loc">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="ar-text">الإمارات العربية المتحدة</span><span class="en-text">UAE</span>
+        </div>
+        <ul class="exp-bullets">
+          <li><span class="ar-text">تدريس اللغة العربية لمختلف المراحل الدراسية بأساليب تحفيزية وتفاعلية</span><span class="en-text">Teaching Arabic language across various grade levels using motivating and interactive approaches</span></li>
+          <li><span class="ar-text">دعم الطلاب في إتقان مهارات النحو والقراءة والكتابة</span><span class="en-text">Supporting students in mastering grammar, reading, and writing skills</span></li>
+          <li><span class="ar-text">تكييف الدروس لغير الناطقين بالعربية واحتياجات التعلم المتنوعة</span><span class="en-text">Adapting lessons for non-native speakers and diverse learning needs</span></li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <div class="exp-school-name">
+            <span class="exp-school-dot" style="background:linear-gradient(135deg,#2ECC8A,#6EE7B7);box-shadow:0 0 12px rgba(46,204,138,.6)"></span>
+            <span class="ar-text">مدرسة الضحى الخاصة – الشارقة</span>
+            <span class="en-text">Dawha Private School – Sharjah</span>
+          </div>
+          <span class="exp-date">2022 – 2024</span>
+        </div>
+        <div class="exp-loc">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="ar-text">الشارقة، الإمارات</span><span class="en-text">Sharjah, UAE</span>
+        </div>
+        <ul class="exp-bullets">
+          <li><span class="ar-text">تدريس اللغة العربية لمختلف المراحل الدراسية</span><span class="en-text">Teaching Arabic to various grade levels</span></li>
+          <li><span class="ar-text">تقديم دروس مخصصة لدعم غير الناطقين بالعربية وذوي الاحتياجات التعليمية الخاصة</span><span class="en-text">Supporting non-native speakers with tailored lessons and individualized instruction</span></li>
+          <li><span class="ar-text">التعاون مع الفريق التربوي لتطوير مناهج اللغة العربية وتحسين أساليب التقييم</span><span class="en-text">Collaborating with the education team to develop curriculum and improve assessment methods</span></li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <div class="exp-school-name">
+            <span class="exp-school-dot" style="background:linear-gradient(135deg,#A78BFA,#C4B5FD);box-shadow:0 0 12px rgba(167,139,250,.6)"></span>
+            <span class="ar-text">مدرسة مونتي كوتيج الخاصة – دمشق</span>
+            <span class="en-text">Monte Cottage Private School – Damascus</span>
+          </div>
+          <span class="exp-date">2018 – 2020</span>
+        </div>
+        <div class="exp-loc">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="ar-text">دمشق، سوريا</span><span class="en-text">Damascus, Syria</span>
+        </div>
+        <ul class="exp-bullets">
+          <li><span class="ar-text">رئيسة قسم اللغة العربية – تدريس الصفوف 6 إلى 8 بأساليب إبداعية ومحفّزة</span><span class="en-text">Head of Arabic Department – teaching grades 6–8 with creative and motivating approaches</span></li>
+          <li><span class="ar-text">إجراء حصص تحسينية وتطويرية للصف التاسع وورش الخطابة للصف الخامس</span><span class="en-text">Conducting improvement sessions for grade 9 and public speaking workshops for grade 5</span></li>
+          <li><span class="ar-text">تطوير منصة تعليمية رقمية لتعليم اللغة العربية عن بُعد خلال فترة كوفيد-19</span><span class="en-text">Developing an online Arabic learning platform during the COVID-19 pandemic</span></li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-head">
+          <div class="exp-school-name">
+            <span class="exp-school-dot" style="background:linear-gradient(135deg,#FF69B4,#FFB3D1);box-shadow:0 0 12px rgba(255,105,180,.6)"></span>
+            <span class="ar-text">مدارس حكومية وخاصة متعددة – سوريا</span>
+            <span class="en-text">Multiple Public & Private Schools – Syria</span>
+          </div>
+          <span class="exp-date">2014 – 2022</span>
+        </div>
+        <div class="exp-loc">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="ar-text">طرطوس ودمشق، سوريا</span><span class="en-text">Tartous & Damascus, Syria</span>
+        </div>
+        <ul class="exp-bullets">
+          <li><span class="ar-text">مشرفة عامة على العمليات الأكاديمية وأداء المعلمين في مدرسة براعم الهدى الابتدائية (2021-2022)</span><span class="en-text">General Supervisor overseeing academic operations and teacher performance at Baraem Al-Huda (2021–2022)</span></li>
+          <li><span class="ar-text">تدريس اللغة العربية في مدارس مختلفة للصفوف من 3 حتى 11 بما في ذلك طلاب ذوو إعاقات نطقية وتعليمية</span><span class="en-text">Teaching Arabic at multiple schools for grades 3–11, including students with speech and learning challenges</span></li>
+          <li><span class="ar-text">قيادة جلسات الإلقاء الشعري، وتنظيم مسرحيات وأنشطة لتعزيز التعلم</span><span class="en-text">Leading poetry recital sessions and organizing plays and activities to enhance learning</span></li>
+          <li><span class="ar-text">إعداد الطلاب لمسابقة التفوق في اللغة العربية وتدريبهم على فنون الإلقاء والخطابة</span><span class="en-text">Preparing students for the Arabic Excellence Competition and training them in recitation and oratory arts</span></li>
+          <li><span class="ar-text">تصميم دورات دعم قواعد اللغة العربية وتقديم دروس خاصة لطلاب المراحل الإعدادية</span><span class="en-text">Designing grammar support courses and providing private lessons for preparatory school students</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ══ SKILLS ══ -->
+    <div class="tab-panel" id="panel-skills">
+      <div class="sec-title c-yellow">
+        <span>⚡</span>
+        <span class="ar-text">مهارات المعلمة</span>
+        <span class="en-text">Professional Skills</span>
+      </div>
+
+      <div class="skill-section">
+        <div class="skill-cat-head">
+          <div class="skill-cat-pip" style="background:linear-gradient(90deg,#6366F1,#818CF8)"></div>
+          <span class="ar-text">المهارات اللغوية والتربوية</span><span class="en-text">Linguistic & Pedagogical Skills</span>
+        </div>
+        <div class="badges-wrap">
+          <span class="badge br"><span class="ar-text">تطوير المناهج العربية</span><span class="en-text">Arabic Curriculum Development</span></span>
+          <span class="badge br"><span class="ar-text">تدريس غير الناطقين بالعربية</span><span class="en-text">Teaching Non-Native Speakers</span></span>
+          <span class="badge br"><span class="ar-text">تحسين أداء الطلاب</span><span class="en-text">Student Performance Improvement</span></span>
+          <span class="badge br"><span class="ar-text">التعليم المتمايز</span><span class="en-text">Differentiated Instruction</span></span>
+          <span class="badge br"><span class="ar-text">تنمية المهارات الأربع</span><span class="en-text">Four Language Skills Development</span></span>
+          <span class="badge br"><span class="ar-text">دعم صعوبات التعلم</span><span class="en-text">Learning Difficulties Support</span></span>
+          <span class="badge br"><span class="ar-text">الإشراف التربوي</span><span class="en-text">Educational Supervision</span></span>
+          <span class="badge br"><span class="ar-text">فنون الإلقاء والخطابة</span><span class="en-text">Recitation & Oratory Arts</span></span>
+        </div>
+      </div>
+
+      <div class="skill-section">
+        <div class="skill-cat-head">
+          <div class="skill-cat-pip" style="background:linear-gradient(90deg,#FFD700,#FFE566)"></div>
+          <span class="ar-text">التكنولوجيا والأدوات الرقمية</span><span class="en-text">Technology & Digital Tools</span>
+        </div>
+        <div class="badges-wrap">
+          <span class="badge by"><span class="ar-text">Microsoft Word</span><span class="en-text">Microsoft Word</span></span>
+          <span class="badge by"><span class="ar-text">Microsoft Excel</span><span class="en-text">Microsoft Excel</span></span>
+          <span class="badge by"><span class="ar-text">Microsoft PowerPoint</span><span class="en-text">Microsoft PowerPoint</span></span>
+          <span class="badge by"><span class="ar-text">منصات التعليم الإلكتروني</span><span class="en-text">E-Learning Platforms</span></span>
+          <span class="badge by"><span class="ar-text">التعليم عن بُعد</span><span class="en-text">Distance Learning</span></span>
+          <span class="badge by"><span class="ar-text">الابتكار في التعليم</span><span class="en-text">Educational Innovation</span></span>
+        </div>
+      </div>
+
+      <div class="skill-section">
+        <div class="skill-cat-head">
+          <div class="skill-cat-pip" style="background:linear-gradient(90deg,#2ECC8A,#6EE7B7)"></div>
+          <span class="ar-text">مهارات الإدارة والقيادة</span><span class="en-text">Management & Leadership Skills</span>
+        </div>
+        <div class="badges-wrap">
+          <span class="badge bg"><span class="ar-text">إدارة الصف</span><span class="en-text">Classroom Management</span></span>
+          <span class="badge bg"><span class="ar-text">قيادة الأقسام التعليمية</span><span class="en-text">Department Leadership</span></span>
+          <span class="badge bg"><span class="ar-text">إدارة الوقت</span><span class="en-text">Time Management</span></span>
+          <span class="badge bg"><span class="ar-text">التخطيط الأكاديمي</span><span class="en-text">Academic Planning</span></span>
+          <span class="badge bg"><span class="ar-text">الإشراف على المعلمين</span><span class="en-text">Teacher Supervision</span></span>
+          <span class="badge bg"><span class="ar-text">متابعة تقدم الطلاب</span><span class="en-text">Student Progress Monitoring</span></span>
+        </div>
+      </div>
+
+      <div class="skill-section">
+        <div class="skill-cat-head">
+          <div class="skill-cat-pip" style="background:linear-gradient(90deg,#FF8C00,#FFB347)"></div>
+          <span class="ar-text">المهارات الشخصية</span><span class="en-text">Soft Skills</span>
+        </div>
+        <div class="badges-wrap">
+          <span class="badge bo"><span class="ar-text">التواصل الفعّال</span><span class="en-text">Effective Communication</span></span>
+          <span class="badge bo"><span class="ar-text">العمل الجماعي</span><span class="en-text">Team Collaboration</span></span>
+          <span class="badge bo"><span class="ar-text">القيادة</span><span class="en-text">Leadership</span></span>
+          <span class="badge bo"><span class="ar-text">العمل تحت الضغط</span><span class="en-text">Working Under Pressure</span></span>
+          <span class="badge bo"><span class="ar-text">التكيف مع البيئات المتنوعة</span><span class="en-text">Multicultural Adaptability</span></span>
+          <span class="badge bo"><span class="ar-text">الإبداع والابتكار</span><span class="en-text">Creativity & Innovation</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ COURSES / ACHIEVEMENTS ══ -->
+    <div class="tab-panel" id="panel-courses">
+      <div class="sec-title c-green">
+        <span>🎓</span>
+        <span class="ar-text">الإنجازات والأنشطة البارزة</span>
+        <span class="en-text">Key Achievements & Activities</span>
+      </div>
+
+      <div class="courses-list">
+
+        <div class="c-item"><div class="c-num">1</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">تطوير منصة تعليمية رقمية للغة العربية عن بُعد</span><span class="en-text">Developed Online Arabic Learning Platform (Remote Teaching)</span></div>
+          <div class="c-org"><span class="ar-text">مدرسة مونتي كوتيج الخاصة – دمشق، خلال فترة كوفيد-19</span><span class="en-text">Monte Cottage Private School – Damascus, during COVID-19</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">2</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">قيادة قسم اللغة العربية وإدارة فريق المعلمين</span><span class="en-text">Head of Arabic Department – Leading Teachers Team</span></div>
+          <div class="c-org"><span class="ar-text">مدرسة مونتي كوتيج الخاصة – دمشق (2018-2020)</span><span class="en-text">Monte Cottage Private School – Damascus (2018–2020)</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">3</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">الإشراف العام على العمليات الأكاديمية ومتابعة أداء المعلمين</span><span class="en-text">General Academic Supervision & Teacher Performance Monitoring</span></div>
+          <div class="c-org"><span class="ar-text">مدرسة براعم الهدى الابتدائية الخاصة – طرطوس، سوريا (2021-2022)</span><span class="en-text">Baraem Al-Huda Primary Private School – Tartous, Syria (2021–2022)</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">4</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">تنظيم ورش عمل الخطابة والإلقاء الشعري</span><span class="en-text">Organizing Public Speaking & Poetry Recital Workshops</span></div>
+          <div class="c-org"><span class="ar-text">مدارس متعددة في دمشق وطرطوس</span><span class="en-text">Multiple Schools in Damascus & Tartous</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">5</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">إعداد الطلاب ومشاركتهم في مسابقة التفوق في اللغة العربية</span><span class="en-text">Preparing & Entering Students in Arabic Excellence Competition</span></div>
+          <div class="c-org"><span class="ar-text">مدرسة المتفوقين العامة – طرطوس، سوريا</span><span class="en-text">Public Al Mutafawikeen School – Tartous, Syria</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">6</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">تصميم دورات دعم قواعد اللغة العربية للصفوف 7-9</span><span class="en-text">Designing Arabic Grammar Support Courses for Grades 7–9</span></div>
+          <div class="c-org"><span class="ar-text">مدرسة مصطفى خلوف العامة الثانوية – طرطوس، سوريا</span><span class="en-text">Mustafa Khallouf Public Secondary School – Tartous, Syria</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">7</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">تقديم دروس فردية متخصصة لطلاب المرحلة الإعدادية</span><span class="en-text">Delivering Specialized Individual Lessons for Preparatory Students</span></div>
+          <div class="c-org"><span class="ar-text">معهد الباسل – طرطوس، سوريا</span><span class="en-text">Al-Basel Institute – Tartous, Syria</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">8</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">دعم الطلاب ذوي صعوبات النطق والتعلم</span><span class="en-text">Supporting Students with Speech & Learning Difficulties</span></div>
+          <div class="c-org"><span class="ar-text">مركز النور / مركز الخطوة الأولى – دمشق، سوريا</span><span class="en-text">Al Nour Center / First Step Center – Damascus, Syria</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">9</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">تنظيم مسرحيات وأنشطة تعليمية تفاعلية لتعزيز التعلم</span><span class="en-text">Organizing Educational Plays & Interactive Activities to Enhance Learning</span></div>
+          <div class="c-org"><span class="ar-text">مدرسة تطبيقات الانضباط العامة – دمشق، سوريا</span><span class="en-text">Public School of Disciplinary Applications – Damascus, Syria</span></div>
+        </div></div>
+
+        <div class="c-item"><div class="c-num">10</div><div class="c-body">
+          <div class="c-name"><span class="ar-text">إجراء حصص تحسينية مكثّفة لرفع مستوى الطلاب</span><span class="en-text">Conducting Intensive Improvement Sessions to Raise Student Standards</span></div>
+          <div class="c-org"><span class="ar-text">مدرسة مونتي كوتيج الخاصة – دمشق</span><span class="en-text">Monte Cottage Private School – Damascus</span></div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <!-- ══ EDUCATION ══ -->
+    <div class="tab-panel" id="panel-education">
+      <div class="sec-title c-orange">
+        <span>🏛️</span>
+        <span class="ar-text">المؤهلات الأكاديمية</span>
+        <span class="en-text">Academic Qualifications</span>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-deg"><span class="ar-text">بكالوريوس في الأدب العربي</span><span class="en-text">Bachelor's Degree in Arabic Literature</span></div>
+        <div class="edu-uni"><span class="ar-text">جامعة تشرين – سوريا</span><span class="en-text">Tishreen University – Syria</span></div>
+        <span class="edu-tag">🎓 <span class="ar-text">أدب عربي</span><span class="en-text">Arabic Literature</span></span>
+      </div>
+
+      <div style="background:linear-gradient(145deg,rgba(99,102,241,.08),rgba(139,92,246,.04));border:1px solid rgba(99,102,241,.28);border-radius:16px;padding:28px 24px;text-align:center;position:relative;overflow:hidden;transition:all .3s;">
+        <span style="font-size:2.6rem;margin-bottom:10px;display:block;animation:floatIcon 3s ease-in-out infinite">📚</span>
+        <div style="font-size:1.05rem;font-weight:800;background:linear-gradient(135deg,#FF8C00,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px">
+          <span class="ar-text">خبرة تدريسية متنوعة وواسعة</span><span class="en-text">Diverse & Extensive Teaching Experience</span>
+        </div>
+        <div style="font-size:.83rem;color:var(--text-muted)">
+          <span class="ar-text">أكثر من 6 سنوات في تدريس اللغة العربية – الإمارات وسوريا</span><span class="en-text">Over 6 years teaching Arabic Language – UAE & Syria</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ LANGUAGES & EXTRA ══ -->
+    <div class="tab-panel" id="panel-extra">
+      <div class="sec-title c-pink">
+        <span>🌍</span>
+        <span class="ar-text">اللغات</span><span class="en-text">Languages</span>
+      </div>
+
+      <div class="lang-block">
+        <div class="lang-row">
+          <div class="lang-top">
+            <span class="lang-name"><span class="ar-text">🌙 العربية</span><span class="en-text">🌙 Arabic</span></span>
+            <span class="lang-lvl lvl-native"><span class="ar-text">لغة أم</span><span class="en-text">Native</span></span>
+          </div>
+          <div class="lang-track"><div class="lang-fill lf-red" style="width:100%"></div></div>
+        </div>
+        <div class="lang-row">
+          <div class="lang-top">
+            <span class="lang-name"><span class="ar-text">🌐 الإنجليزية</span><span class="en-text">🌐 English</span></span>
+            <span class="lang-lvl lvl-good"><span class="ar-text">جيد جداً</span><span class="en-text">Very Good</span></span>
+          </div>
+          <div class="lang-track"><div class="lang-fill lf-green" style="width:78%"></div></div>
+        </div>
+      </div>
+
+      <div class="sec-title c-pink" style="margin-top:4px">
+        <span>❤️</span>
+        <span class="ar-text">الاهتمامات والهوايات</span><span class="en-text">Interests & Hobbies</span>
+      </div>
+      <div class="interests-grid">
+        <div class="interest-card"><span class="interest-icon">📚</span><div class="interest-name"><span class="ar-text">القراءة والكتابة</span><span class="en-text">Reading & Writing</span></div></div>
+        <div class="interest-card"><span class="interest-icon">🧘</span><div class="interest-name"><span class="ar-text">التأمل</span><span class="en-text">Meditation</span></div></div>
+        <div class="interest-card"><span class="interest-icon">💡</span><div class="interest-name"><span class="ar-text">الابتكار التعليمي</span><span class="en-text">Educational Innovation</span></div></div>
+        <div class="interest-card"><span class="interest-icon">🎭</span><div class="interest-name"><span class="ar-text">الفنون الأدبية</span><span class="en-text">Literary Arts</span></div></div>
+        <div class="interest-card"><span class="interest-icon">🌟</span><div class="interest-name"><span class="ar-text">تطوير الذات</span><span class="en-text">Self Development</span></div></div>
+        <div class="interest-card"><span class="interest-icon">✈️</span><div class="interest-name"><span class="ar-text">السفر والثقافات</span><span class="en-text">Travel & Culture</span></div></div>
+      </div>
+    </div>
+
+  </div><!-- /tabs-body -->
+</div><!-- /tabs-container -->
+
+<div class="cv-footer">
+  أمل حمدان &nbsp;<span>·</span>&nbsp; معلمة لغة عربية &nbsp;<span>·</span>&nbsp; Amal Hamdan &nbsp;<span>·</span>&nbsp; Arabic Teacher &nbsp;<span>·</span>&nbsp; UAE &nbsp;<span>·</span>&nbsp; 2026
+</div>
+</div><!-- /cv-wrapper -->
+
+<script>
+// ─── PARTICLES ───
+(function(){
+  const c=document.getElementById('particles'),N=90;
+  const cols=['#6366F1','#8B5CF6','#06B6D4','#10B981','#F59E0B','#fff','#A78BFA'];
+  for(let i=0;i<N;i++){
+    const s=document.createElement('div');s.className='star';
+    const sz=Math.random()*2.8+0.4;
+    s.style.cssText=`width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*5+2).toFixed(1)}s;--delay:${(Math.random()*6).toFixed(1)}s;`;
+    c.appendChild(s);
+  }
+})();
+
+// ─── LANG TOGGLE ───
+function toggleLang(){
+  const b=document.body;
+  if(b.classList.contains('ar')){b.classList.replace('ar','en');b.setAttribute('lang','en');b.setAttribute('dir','ltr')}
+  else{b.classList.replace('en','ar');b.setAttribute('lang','ar');b.setAttribute('dir','rtl')}
+}
+
+// ─── TAB SWITCH ───
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+tab));
+  document.getElementById('tabsBody').dataset.active=tab;
+}
+
+// ─── floatIcon animation ───
+const style=document.createElement('style');
+style.textContent='@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}';
+document.head.appendChild(style);
+</script>
+</body>
+</html>
